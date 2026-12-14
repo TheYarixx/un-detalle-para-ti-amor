@@ -1,0 +1,221 @@
+/* ==========================================================================
+   Estilos globales — Experiencia cinematográfica en pantalla completa
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #060914;
+  font-family: "Georgia", "Palatino Linotype", "Book Antiqua", serif;
+  color: #fff8e7;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Lienzo principal 100vw x 100vh */
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+/* ==========================================================================
+   Barras letterbox cinematográficas (arriba y abajo)
+   ========================================================================== */
+
+.letterbox {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  height: clamp(28px, 6.2vh, 66px);
+  background: #03050b;
+  z-index: 5;
+  pointer-events: none;
+  transition: height 1.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.2s ease;
+}
+
+.letterbox-top {
+  top: 0;
+  box-shadow: 0 8px 28px rgba(3, 5, 11, 0.85);
+}
+
+.letterbox-bottom {
+  bottom: 0;
+  box-shadow: 0 -8px 28px rgba(3, 5, 11, 0.85);
+}
+
+/* ==========================================================================
+   Pantalla de inicio minimalista
+   ========================================================================== */
+
+.start-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(13, 21, 43, 0.92) 0%,
+    rgba(6, 9, 20, 0.98) 70%
+  );
+  transition: opacity 1.25s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 1.25s ease;
+}
+
+.start-screen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.start-ambient-glow {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 209, 102, 0.14) 0%,
+    rgba(108, 142, 173, 0.08) 45%,
+    transparent 72%
+  );
+  filter: blur(18px);
+  animation: ambientPulse 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.start-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 34px;
+  padding: 24px;
+}
+
+/* Destello pulsante central */
+.start-spark {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spark-core {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8e7 0%, #ffd166 55%, rgba(244, 162, 97, 0) 100%);
+  box-shadow:
+    0 0 18px 6px rgba(255, 248, 231, 0.75),
+    0 0 42px 14px rgba(255, 209, 102, 0.45),
+    0 0 76px 24px rgba(108, 142, 173, 0.25);
+  animation: sparkPulse 2.6s ease-in-out infinite;
+}
+
+.spark-ring {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 209, 102, 0.35);
+  box-shadow: 0 0 18px rgba(255, 209, 102, 0.2);
+  animation: ringExpand 2.6s ease-out infinite;
+}
+
+/* Botón elegante */
+.start-button {
+  position: relative;
+  padding: 15px 34px;
+  border: 1px solid rgba(255, 209, 102, 0.42);
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 248, 231, 0.08) 0%,
+    rgba(255, 209, 102, 0.06) 50%,
+    rgba(13, 21, 43, 0.45) 100%
+  );
+  color: #fff8e7;
+  font-family: inherit;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 0 24px rgba(255, 209, 102, 0.14),
+    inset 0 0 14px rgba(255, 248, 231, 0.06);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    background-color 0.35s ease;
+}
+
+.start-button:hover {
+  transform: translateY(-2px) scale(1.025);
+  border-color: rgba(255, 209, 102, 0.85);
+  box-shadow:
+    0 0 34px rgba(255, 209, 102, 0.34),
+    inset 0 0 18px rgba(255, 248, 231, 0.14);
+}
+
+.start-button:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.start-button:focus-visible {
+  outline: 2px solid #ffd166;
+  outline-offset: 4px;
+}
+
+/* Animaciones clave de la pantalla de inicio */
+@keyframes sparkPulse {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.82;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+}
+
+@keyframes ringExpand {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes ambientPulse {
+  0%,
+  100% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
